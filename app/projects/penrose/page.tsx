@@ -1,8 +1,6 @@
-'use client';
-
 import React from 'react';
 import CollaborativeProjectLayout from '../../../components/projects/CollaborativeProjectLayout';
-import { PenroseBackground } from '../../../components/projects/ProjectBackgrounds';
+import { figures } from '@/lib/figures';
 
 export default function PenrosePage() {
   const summary = [
@@ -30,7 +28,7 @@ export default function PenrosePage() {
       contributionItems={explored}
       technologies={technologies}
       repoUrl="https://github.com/seds-celestia-simulations/Penrose"
-      backgroundCanvas={<PenroseBackground />}
+      figure={figures.penrose}
       repositoryDescription="Source code and documentation for the project."
     />
   );
