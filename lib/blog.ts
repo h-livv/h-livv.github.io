@@ -20,6 +20,14 @@ const listingDescriptions: Record<string, string> = {
   'dase': 'A technical writeup on facilitated Schwinger pair production and the dynamically assisted Schwinger effect (DASE).',
 };
 
+// Display order for the Writing list; posts not listed fall back to most recently edited.
+const postOrder = ['dase', 'the-schwinger-model', 'what-are-derivatives', 'tempest'];
+
+function orderIndex(slug: string): number {
+  const index = postOrder.indexOf(slug);
+  return index === -1 ? postOrder.length : index;
+}
+
 function extractTitle(markdown: string, fallback: string): string {
   const match = markdown.match(/^#\s+(.+)$/m);
   return match ? match[1].trim() : fallback;
@@ -107,7 +115,7 @@ export function getAllPosts(): BlogPost[] {
         lastModified: getLastEdited(filePath, stat.mtimeMs),
       };
     })
-    .sort((a, b) => b.lastModified - a.lastModified || b.slug.localeCompare(a.slug));
+    .sort((a, b) => orderIndex(a.slug) - orderIndex(b.slug) || b.lastModified - a.lastModified || b.slug.localeCompare(a.slug));
 }
 
 export function getPostBySlug(slug: string): BlogPost | null {

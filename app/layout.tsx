@@ -21,12 +21,12 @@ const garamond = EB_Garamond({
 });
 
 const description =
-  "Harliv Singh is a mathematics student at BITS Pilani, Goa, exploring computational physics, quantum computing, artificial intelligence, and scientific software.";
+  "Harliv Singh is a mathematics and ECE student at BITS Pilani, Goa, working on quantum simulation of lattice gauge theories and scientific computing.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://harliv.dev"),
   title: {
-    default: "Harliv Singh | Mathematics, AI & Computational Research",
+    default: "Harliv Singh | Quantum Simulation & Scientific Computing",
     template: "%s | Harliv Singh",
   },
   description,
@@ -40,14 +40,14 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
   openGraph: {
-    title: "Harliv Singh | Mathematics, AI & Computational Research",
+    title: "Harliv Singh | Quantum Simulation & Scientific Computing",
     description,
     url: "https://harliv.dev/",
     siteName: "Harliv Singh",
     type: "website",
     images: [{ url: "/images/social-card.png", width: 1200, height: 630, alt: "Harliv Singh — Mathematics, AI & Computational Research" }],
   },
-  twitter: { card: "summary_large_image", title: "Harliv Singh | Mathematics, AI & Computational Research", description, images: ["/images/social-card.png"] },
+  twitter: { card: "summary_large_image", title: "Harliv Singh | Quantum Simulation & Scientific Computing", description, images: ["/images/social-card.png"] },
 };
 
 export default function RootLayout({
@@ -83,7 +83,7 @@ export default function RootLayout({
                   description,
                   affiliation: { "@type": "CollegeOrUniversity", name: "BITS Pilani, Goa Campus" },
                   sameAs: ["https://github.com/h-livv", "https://www.linkedin.com/in/h-livv/"],
-                  knowsAbout: ["Mathematics", "Computational physics", "Quantum computing", "Artificial intelligence", "Scientific computing"],
+                  knowsAbout: ["Mathematics", "Computational physics", "Quantum computing", "Lattice gauge theory", "Scientific computing"],
                 },
               ],
             }).replace(/</g, "\\u003c"),

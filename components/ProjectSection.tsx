@@ -1,5 +1,7 @@
+import Link from 'next/link';
 import {
-  currentProject,
+  currentResearch,
+  type ResearchEntry,
   physicsSimulations,
   selectedWork,
   type Project,
@@ -74,24 +76,76 @@ function ArchivedTile({ project }: { project: Project }) {
 }
 
 function SelectedEntry({ project, index }: { project: Project; index: number }) {
-  const kinds = ['curve', 'fourier', 'attention'] as const;
+  const kinds = ['curve', 'lattice', 'attention', 'fourier'] as const;
+  const card = (
+    <article className="h-full flex flex-col">
+      <div className="research-card-image">
+        <ResearchPlate kind={kinds[index % kinds.length]} />
+      </div>
+      <div className="research-card-copy flex flex-col flex-1">
+        <StatusLine status={project.status} />
+        <h3 className="font-serif text-3xl md:text-4xl leading-[1.08] mt-5 mb-5">{project.title}</h3>
+        <p className="text-sm text-secondary">{project.description}</p>
+        <div className="mt-auto pt-8 flex justify-between items-center">
+          <span className="font-mono text-[10px] text-secondary">{project.date}</span>
+          {project.links ? (
+            <span className="flex gap-5">
+              {project.links.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-primary/75 hover:text-primary transition-colors duration-200"
+                >
+                  {link.label}
+                  <span aria-hidden="true">→</span>
+                </a>
+              ))}
+            </span>
+          ) : (
+            <DestinationLabel project={project} compact />
+          )}
+        </div>
+      </div>
+    </article>
+  );
+
+  // Cards with several destinations cannot be one anchor (no nested links).
+  if (project.links) {
+    return <div className={`research-card research-card-${index} group`}>{card}</div>;
+  }
+
   return (
     <ProjectAnchor project={project} className={`research-card research-card-${index} group`}>
-      <article className="h-full flex flex-col">
-        <div className="research-card-image">
-          <ResearchPlate kind={kinds[index % kinds.length]} />
-        </div>
-        <div className="research-card-copy flex flex-col flex-1">
-          <StatusLine status={project.status} />
-          <h3 className="font-serif text-3xl md:text-4xl leading-[1.08] mt-5 mb-5">{project.title}</h3>
-          <p className="text-sm text-secondary">{project.description}</p>
-          <div className="mt-auto pt-8 flex justify-between items-center">
-            <span className="font-mono text-[10px] text-secondary">{project.date}</span>
-            <DestinationLabel project={project} compact />
-          </div>
-        </div>
-      </article>
+      {card}
     </ProjectAnchor>
+  );
+}
+
+function CurrentEntry({ entry, index }: { entry: ResearchEntry; index: number }) {
+  const ongoing = !entry.end;
+  const body = (
+    <>
+      <span className="note-index" aria-hidden="true">[{String(index + 1).padStart(2, '0')}]</span>
+      <div className="min-w-0">
+        <h3 className="current-entry-title">{entry.title}</h3>
+        <p className="mt-3 text-sm text-secondary leading-relaxed max-w-xl">{entry.summary}</p>
+      </div>
+      <p className="current-entry-meta">
+        {ongoing ? <span className="status-dot" aria-hidden="true" /> : null}
+        <span>{entry.affiliation}</span>
+        <span className="text-white/20" aria-hidden="true">·</span>
+        <span>{entry.start} – {entry.end ?? 'present'}</span>
+      </p>
+      <span className="note-arrow" aria-hidden="true">{entry.href ? '↗' : null}</span>
+    </>
+  );
+
+  return entry.href ? (
+    <Link href={entry.href} className="current-entry group">{body}</Link>
+  ) : (
+    <div className="current-entry">{body}</div>
   );
 }
 
@@ -103,42 +157,26 @@ export default function ProjectSection() {
     >
       <div className="max-w-6xl mx-auto">
         <AsciiDivider />
-        <div>
-          <div className="current-study">
-            <div className="current-visual">
-              <ResearchPlate kind="lattice" />
-            </div>
-            <div className="current-copy">
+        <div className="current-research">
+          <div className="section-heading">
+            <div>
               <SectionKicker tone="current">Current research</SectionKicker>
-              <h2 className="font-serif text-6xl md:text-8xl font-normal tracking-tight mt-8 mb-5">{currentProject.title}</h2>
-              <p className="font-serif text-xl md:text-2xl text-primary/80 leading-snug">{currentProject.subtitle}</p>
-              {currentProject.description ? (
-                <p className="mt-6 text-sm text-secondary whitespace-pre-wrap">{currentProject.description}</p>
-              ) : null}
-              {currentProject.explorations ? (
-                <ol className="mt-7 grid border-y border-white/10">
-                  {currentProject.explorations.map((exploration, index) => (
-                    <li key={exploration.title} className="grid min-w-0 grid-cols-[2rem_minmax(0,1fr)] items-center gap-3 border-b border-white/[0.06] py-4 last:border-0">
-                      <span className="font-mono text-[10px] text-secondary/70">0{index + 1}</span>
-                      <div className="min-w-0">
-                        <h4 className="font-serif text-xl leading-tight">{exploration.title}</h4>
-                        {exploration.description ? (
-                          <p className="mt-1.5 text-sm text-secondary leading-relaxed">{exploration.description}</p>
-                        ) : null}
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-              ) : null}
-              <div className="study-meta">
-                <span className="study-status"><span className="status-dot" />{currentProject.status}</span>
-                <div className="study-details">
-                  <span>{currentProject.affiliation}</span>
-                  <span>{currentProject.date}</span>
-                </div>
-              </div>
+              <h2 className="font-serif text-5xl md:text-7xl mt-5">
+                Computational Physics<span className="text-accent">.</span>
+              </h2>
             </div>
+            <p className="section-note">Research at BITS Goa.</p>
           </div>
+          <div className="current-band mt-12">
+            <ResearchPlate kind="pairs" />
+          </div>
+          <ol className="current-list">
+            {currentResearch.map((entry, index) => (
+              <li key={`${entry.title}-${index}`}>
+                <CurrentEntry entry={entry} index={index} />
+              </li>
+            ))}
+          </ol>
         </div>
 
         <div className="work-group">
