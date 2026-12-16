@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, EB_Garamond } from "next/font/google";
 import "./globals.css";
-import "./folio.css";
 import "katex/dist/katex.min.css";
-import NoiseOverlay from "../components/NoiseOverlay";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -18,6 +16,7 @@ const geistMono = Geist_Mono({
 const garamond = EB_Garamond({
   variable: "--font-garamond",
   subsets: ["latin"],
+  style: ["normal", "italic"],
 });
 
 const description =
@@ -60,7 +59,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${garamond.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans bg-background text-primary selection:bg-white/20 selection:text-white font-normal text-[13px] leading-[1.75] tracking-tight" style={{ fontFeatureSettings: '"ss01", "cv01"' }}>
+      <body className="min-h-full flex flex-col">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -89,7 +88,6 @@ export default function RootLayout({
             }).replace(/</g, "\\u003c"),
           }}
         />
-        <NoiseOverlay />
         {children}
       </body>
     </html>
