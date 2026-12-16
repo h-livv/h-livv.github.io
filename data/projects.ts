@@ -1,3 +1,26 @@
+export interface ResearchEntry {
+  title: string;
+  /** One line. */
+  summary: string;
+  affiliation: string;
+  /** e.g. 'Jul 2026' */
+  start: string;
+  /** Omit while the work is ongoing; rendered as "present". */
+  end?: string;
+  href?: string;
+}
+
+// Max 3 entries. Official or ongoing work only. Finished projects move to Selected work or Archive.
+export const currentResearch: ResearchEntry[] = [
+  {
+    title: 'Dynamically assisted Schwinger pair creation in lattice gauge theory',
+    summary: 'Pair creation in strong electric fields, studied in the lattice Schwinger model.',
+    affiliation: 'qBITS',
+    start: 'Jul 2026',
+    href: '/blog/dase',
+  },
+];
+
 export interface Project {
   title: string;
   slug: string;
@@ -7,64 +30,53 @@ export interface Project {
   image?: string;
   date?: string;
   status?: string;
-  subtitle?: string;
-  affiliation?: string;
   external?: boolean;
   imageAlign?: 'left' | 'right';
-  explorations?: { title: string; description?: string }[];
-  tier: 'current' | 'selected' | 'physics' | 'earlier';
+  links?: { label: string; href: string }[];
+  tier: 'selected' | 'physics' | 'earlier';
 }
 
 export const projects: Project[] = [
-  // ── Current ──────────────────────────────────────────────────────────────
-  {
-    title: 'Quantum Computing',
-    slug: 'quantum-computing',
-    subtitle: 'Research with qBITS, the quantum computing club at BITS Goa.',
-    explorations: [
-      {
-        title: 'QC4HEP',
-        description:
-          'Quantum simulation of the Schwinger effect to investigate theoretical and computational approaches towards identifying signatures relevant to its experimental observation.',
-      },
-    ],
-    date: 'AUG 2026 — PRESENT',
-    status: 'QUANTUM COMPUTING EXPLORATIONS',
-    affiliation: 'BITS GOA',
-    tier: 'current',
-  },
-
   // ── Selected Work ─────────────────────────────────────────────────────────
   {
-    title: 'Pairing-Based Additive Masking Cryptanalysis',
+    title: 'Cryptanalysis of Pairing-Based Additive Masking with Prime-Field Secrets',
     slug: 'pairing-mask-cryptanalysis',
-    description: 'Cryptanalysis of Pairing-Based Additive Masking with Prime-Field Secrets.',
-    href: 'https://eprint.iacr.org/2026/2768',
-    linkLabel: 'IACR Link',
+    description: 'IACR ePrint 2026/2768.',
+    links: [
+      { label: 'ePrint', href: 'https://eprint.iacr.org/2026/2768' },
+      { label: 'Repository', href: 'https://github.com/h-livv/pairing-mask-cryptanalysis' },
+    ],
     date: '2026',
     status: 'PAPER',
     external: true,
     tier: 'selected',
   },
   {
-    title: 'Grokking & Mechanistic Interpretability',
-    slug: 'grokking-mechinterp',
+    title: 'Lattice Schwinger model simulation (QC4HEP)',
+    slug: 'lattice-schwinger-qc',
     description:
-      'Investigating delayed generalization in Transformers trained on modular arithmetic, and whether their learned computations follow a Fourier-based algorithm.',
-    href: 'https://github.com/h-livv/grokking-mechinterp',
-    date: 'OCT 2026',
-    status: 'RESEARCH EXPERIMENT',
+      'Reproduced digital quantum simulation of nonequilibrium Schwinger-model dynamics (VQE, VQD, Trotterization, 8 qubits).',
+    href: 'https://github.com/qBITS-github/lattice-schwinger-qc',
+    date: 'Sep – Nov 2026',
     external: true,
     tier: 'selected',
   },
   {
-    title: 'Transformer from Scratch',
-    slug: 'transformer-numpy',
+    title: 'Hadamard decomposition vs truncated SVD on GPT-2',
+    slug: 'hadamard-gpt2-compression',
+    description: 'Five-stage comparison at equal storage on GPT-2 small.',
+    href: 'https://github.com/h-livv/hadamard-gpt2-compression',
+    date: 'Nov – Dec 2026',
+    external: true,
+    tier: 'selected',
+  },
+  {
+    title: 'Irreducibility of generalised Laguerre polynomials',
+    slug: 'laguerre-irreducibility',
     description:
-      'A decoder-only character-level Transformer implemented from scratch in NumPy, including tokenization, multi-head self-attention, multiple Transformer blocks, manual backpropagation, and cross-entropy loss without automatic differentiation.',
-    href: 'https://github.com/h-livv/transformer-numpy',
-    date: '2026',
-    status: 'IMPLEMENTATION STUDY',
+      'Reproduced the computations of arXiv:2610.10614 and extended its main theorem from a ≤ 1000 to a ≤ 1078 (one new exception, a = 1022).',
+    href: 'https://github.com/h-livv/laguerre-irreducibility',
+    date: 'Nov 2026',
     external: true,
     tier: 'selected',
   },
@@ -107,75 +119,82 @@ export const projects: Project[] = [
     tier: 'physics',
   },
 
-  // ── Experiments ───────────────────────────────────────────────────────────
+  // ── Archive ───────────────────────────────────────────────────────────────
   {
-    title: 'Emergent Misalignment',
-    slug: 'emergent-misalignment',
-    description:
-      'A small-scale reproduction study testing whether narrow fine-tuning induces broader behavioral changes. The intended behavior did not emerge at the tested model scale.',
-    href: 'https://github.com/h-livv/emergent-misalignment',
-    date: '2026',
-    status: 'ARCHIVED REPRODUCTION STUDY',
+    title: 'Grokking & mechanistic interpretability',
+    slug: 'grokking-mechinterp',
+    description: 'Grokking reproduction and Fourier-circuit analysis (Nanda et al., §4.1–4.2).',
+    href: 'https://github.com/h-livv/grokking-mechinterp',
+    date: 'Oct – Nov 2026',
     external: true,
     tier: 'earlier',
   },
   {
-    title: 'Optimization',
-    slug: 'optimization',
-    description:
-      'Optimization algorithms derived from their mathematical formulations and implemented in NumPy, starting with the simplex method for linear programming and its basis changes, pivots, and reduced costs.',
-    href: 'https://github.com/h-livv/optimization',
-    date: '2026',
-    status: 'IN PROGRESS',
+    title: 'Emergent misalignment',
+    slug: 'emergent-misalignment',
+    description: 'Small-scale reproduction attempt; the effect did not appear at the tested scale.',
+    href: 'https://github.com/h-livv/emergent-misalignment',
+    date: 'Aug – Sep 2026',
+    external: true,
+    tier: 'earlier',
+  },
+  {
+    title: 'Transformer from scratch',
+    slug: 'transformer-numpy',
+    description: 'Character-level decoder-only Transformer in NumPy with manual backprop.',
+    href: 'https://github.com/h-livv/transformer-numpy',
+    date: 'Aug – Sep 2026',
     external: true,
     tier: 'earlier',
   },
   {
     title: 'GeantPy',
     slug: 'geantpy',
-    description:
-      'A Python orchestration layer for Geant4 simulation workflows, enabling reproducible experiment configuration, automated execution, and structured data collection.',
-    href: '/projects/geantpy',
-    date: 'Jul 2026',
-    status: 'ARCHIVED',
+    description: 'Python macro-generation layer for Geant4 workflows.',
+    href: 'https://github.com/h-livv/geantpy',
+    date: 'Jul – Sep 2026',
+    external: true,
     tier: 'earlier',
   },
   {
     title: 'Atlas',
     slug: 'atlas',
-    description:
-      'An earlier physics-first environment for quantum Hamiltonian simulation and variational algorithms.',
+    description: 'Hamiltonian simulation and variational algorithms.',
     href: 'https://github.com/h-livv/atlas',
-    date: 'July 2026',
-    status: 'ARCHIVED',
+    date: 'Jun – Sep 2026',
     external: true,
     tier: 'earlier',
   },
   {
     title: 'Deconvolution',
     slug: 'deconvolution',
-    description:
-      'Controlled 2D inverse-problem experiments comparing direct, Fourier, and matrix-free iterative reconstruction methods, with a focus on convolution operators and boundary-model mismatch.',
+    description: 'Direct, Fourier and iterative reconstruction methods compared.',
     href: 'https://github.com/h-livv/deconvolution',
     date: 'Aug 2026',
-    status: 'EXPLORATION',
     external: true,
     tier: 'earlier',
   },
   {
-    title: 'Exoplanet Detection',
+    title: 'Exoplanet detection',
     slug: 'exoplanet-detection',
-    description:
-      'An exploratory notebook-based pipeline for detecting and characterizing transit signals in TESS photometric data.',
+    description: 'BLS period search and transit fitting on TESS data.',
     href: 'https://github.com/h-livv/exoplanet-detection',
-    date: 'July 2026',
-    status: 'EXPLORATION',
+    date: 'Jun – Aug 2026',
+    external: true,
+    tier: 'earlier',
+  },
+  {
+    title: 'Optimization',
+    slug: 'optimization',
+    description: 'Simplex method with reduced costs in NumPy.',
+    href: 'https://github.com/h-livv/optimization',
+    date: 'Sep 2026',
+    status: 'Dormant',
     external: true,
     tier: 'earlier',
   },
 ];
 
-export const currentProject = projects.find((project) => project.tier === 'current')!;
 export const selectedWork = projects.filter((project) => project.tier === 'selected');
 export const physicsSimulations = projects.filter((project) => project.tier === 'physics');
-export const earlierExperiments = projects.filter((project) => project.tier === 'earlier');
+export const archive = projects.filter((project) => project.tier === 'earlier');

@@ -5,14 +5,14 @@ import ProjectSection from '../components/ProjectSection';
 import BlogSection from '../components/BlogSection';
 import Contact from '../components/Contact';
 import Footer from '../components/Footer';
-import ExperimentsSection from '../components/ExperimentsSection';
+import ArchiveSection from '../components/ArchiveSection';
 import AsciiBackground from '../components/AsciiBackground';
 import { socials } from '../data/socials';
 import { pageMetadata } from '@/lib/metadata';
 
 export const metadata = pageMetadata({
-  title: 'Harliv Singh | Mathematics, AI & Computational Research',
-  description: 'Harliv Singh is a mathematics student at BITS Pilani, Goa, exploring computational physics, quantum computing, artificial intelligence, and scientific software.',
+  title: 'Harliv Singh | Quantum Simulation & Scientific Computing',
+  description: 'Harliv Singh is a mathematics and ECE student at BITS Pilani, Goa, working on quantum simulation of lattice gauge theories and scientific computing.',
   path: '/',
 });
 
@@ -28,7 +28,10 @@ export default function Home() {
             <h2 className="font-serif text-4xl md:text-5xl">About<span className="text-accent">.</span></h2>
             <div className="max-w-2xl">
               <p className="text-sm md:text-base text-secondary leading-relaxed">
-                I’m Harliv Singh, a mathematics student at BITS Pilani, Goa. My interests span computational mathematics and science, quantum computing, and artificial intelligence. I build and study mathematical and computational models to understand how complex systems work, with a focus on careful implementation and first-principles reasoning.
+                Mathematics and ECE student at BITS Pilani, Goa. I’m curious about how complex systems work, whether physical, computational, biological or mathematical, and I understand things best by building them: deriving the model, implementing it, and testing it against what’s known.
+              </p>
+              <p className="mt-4 text-sm md:text-base text-secondary leading-relaxed">
+                That has taken me through numerical PDEs, particle simulation, cryptography, number theory and neural-network interpretability, with side interests in cosmology, neuroscience and the philosophy of science. Right now most of my time goes to quantum simulation of lattice gauge theories.
               </p>
               <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 font-mono text-[10px] uppercase tracking-[0.12em]">
                 {socials.filter(({ name }) => name !== 'Email').map(({ name, href }) => (
@@ -44,7 +47,7 @@ export default function Home() {
           <div className="lower-page-backdrop" aria-hidden="true">
             <AsciiBackground variant="flow" />
           </div>
-          <ExperimentsSection />
+          <ArchiveSection />
           <BlogSection />
           <Contact />
         </div>
