@@ -63,11 +63,11 @@ export default async function BlogPostPage({ params }: PageProps) {
             <h1 className="page-title">
               Writing
             </h1>
-            <p className="page-lede">
+            <p className="page-lede span-8">
               Essays and notes on scientific computing, physical simulations, and mathematical abstractions.
             </p>
           </header>
-          <div className="section--list">
+          <div className="page-list">
             <PostList headingLevel={2} />
           </div>
         </main>
@@ -93,7 +93,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             ← Writing
           </Link>
           <div
-            className="prose"
+            className="prose span-8"
             dangerouslySetInnerHTML={{ __html: htmlContent }}
           />
         </article>

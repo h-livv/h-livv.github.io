@@ -6,12 +6,11 @@ export default function ArchiveSection() {
   return (
     <section id="archive" className="section wrap" aria-labelledby="archive-title">
       <SectionHead title="Archive" titleId="archive-title" />
-      <div>
+      <div className="list list--closed">
         {archive.map((project) => (
           <Entry
             key={project.slug}
             density="compact"
-            rowHref={project.href}
             parts={[
               {
                 area: 'title',

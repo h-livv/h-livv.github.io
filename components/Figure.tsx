@@ -2,8 +2,7 @@ import Image from 'next/image';
 import type { FigureSpec } from '@/lib/figures';
 
 /**
- * A figure plate with its caption. Data figures and illustrations are contained in a 16:10
- * frame; photographs fill it. `natural` shows an image at its own aspect ratio (project pages).
+ * A figure in the 16:10 frame (figure fill, 1px rule, contained image) with its caption.
  * `alt` is passed through unchanged where the content already provides one.
  */
 export default function Figure({
@@ -11,7 +10,6 @@ export default function Figure({
   src,
   alt = '',
   numbered = true,
-  natural = false,
   eager = false,
   sizes,
 }: {
@@ -19,12 +17,11 @@ export default function Figure({
   src?: string;
   alt?: string;
   numbered?: boolean;
-  natural?: boolean;
   eager?: boolean;
   sizes: string;
 }) {
   return (
-    <figure className={`fig fig--${figure.kind}${natural ? ' fig--natural' : ''}`}>
+    <figure className="fig">
       <div className="fig-frame">
         <Image
           src={src ?? figure.src}

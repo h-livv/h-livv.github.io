@@ -28,7 +28,7 @@ export const figures: Record<string, FigureSpec> = {
     kind: 'data',
     order: 1,
     caption:
-      'Pair spectrum n(p) after a strong and a weak pulse, one row per combined Keldysh parameter γ from 0.5 to 5; the separate bottom row is the strong pulse alone. Dot size ∝ log n. Right: total pair yield relative to the strong pulse alone. 1024-site lattice, strong field at a quarter of the critical field.',
+      'Pair spectrum n(p) after a strong and a weak pulse, one row per combined Keldysh parameter γ (0.5 to 5); bottom row: strong pulse alone. Dot size ∝ log n. Right: pair yield relative to the strong pulse alone. 1024 sites, strong field ¼ critical.',
   },
   'pairing-mask-cryptanalysis': {
     src: '/figures/cryptanalysis-curve.svg',

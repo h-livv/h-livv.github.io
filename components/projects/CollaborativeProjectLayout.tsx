@@ -49,7 +49,7 @@ export default function CollaborativeProjectLayout({
           {statusContext && <span className="proj-status">{statusContext}</span>}
 
           {(organization || role) && (
-            <dl className="proj-pairs" style={{ marginTop: 'var(--s4)' }}>
+            <dl className="proj-meta">
               {organization && (
                 <div>
                   <dt>Organization</dt>
@@ -66,8 +66,8 @@ export default function CollaborativeProjectLayout({
           )}
 
           {figure ? (
-            <div className="proj-figure" style={{ maxWidth: Math.min(1100, Math.round(figure.width * 1.4)) }}>
-              <Figure figure={figure} numbered={false} natural eager sizes="(min-width: 1164px) 1100px, 100vw" />
+            <div className="proj-figure span-8">
+              <Figure figure={figure} numbered={false} eager sizes="(min-width: 1040px) 632px, 100vw" />
             </div>
           ) : null}
         </section>

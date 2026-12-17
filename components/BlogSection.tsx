@@ -9,15 +9,17 @@ export function PostList({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
   const posts = getAllPosts();
   if (posts.length === 0) return <p className="text-secondary">No posts yet.</p>;
   return (
-    <div className="post-list">
+    <div className="list list--closed">
       {posts.map((post) => (
-        <Link key={post.slug} href={post.href} className="post-row">
-          <article>
-            <Heading className="post-title">{post.title}</Heading>
+        <article key={post.slug} className="post-row g">
+          <div>
+            <Heading className="post-title">
+              <Link href={post.href}>{post.title}</Link>
+            </Heading>
             <p>{post.description}</p>
-          </article>
+          </div>
           <span className="num">{readingMinutes(post.content)} min</span>
-        </Link>
+        </article>
       ))}
     </div>
   );
