@@ -22,7 +22,7 @@ export default function Home() {
           <Hero />
           <section id="about" className="about" aria-label="About">
                         <p>
-              Mathematics and ECE at BITS Goa. Currently working on quantum simulation of lattice gauge theories, with work in computational physics, cryptography and interpretability.
+              Mathematics and ECE at BITS Goa. Currently working on quantum simulation of lattice gauge theories, with work in computational physics, cryptography, number theory, and interpretability.
             </p>
           </section>
         </div>
