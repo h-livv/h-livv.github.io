@@ -611,6 +611,10 @@ The fast component should therefore be implemented as an externally
 driven background or source coupled to the gauge field, not pictured as
 an ordinary laser wave propagating through the model.
 
+In the full Schwinger model the electric field is dynamical, so the
+fixed-background picture above is an approximation. How far it holds is
+a question for another post.
+
 # Summary
 
 The Dirac Hamiltonian gives positive- and negative-energy branches
