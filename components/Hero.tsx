@@ -4,7 +4,7 @@ import { socials } from '../data/socials';
 export default function Hero() {
   return (
     <div className="intro-main">
-      <h1 className="intro-name">Harliv<span> Singh</span><span className="name-period">.</span></h1>
+      <h1 className="intro-name">Harliv Singh</h1>
       <div className="intro-links">
         <a href="#work" className="intro-jump link">
           Selected work

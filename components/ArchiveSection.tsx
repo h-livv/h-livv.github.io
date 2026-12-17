@@ -6,7 +6,7 @@ import SectionHead from './SectionHead';
 export default function ArchiveSection() {
   return (
     <section id="archive" className="section wrap" aria-labelledby="archive-title">
-      <SectionHead title="Archive" titleId="archive-title" tight />
+      <SectionHead title="Archive" titleId="archive-title" />
       <div className="list list--closed">
         {archive.map((project) => (
           <Entry

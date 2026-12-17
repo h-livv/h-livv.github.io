@@ -29,13 +29,7 @@ export function PostList({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
 export default function BlogSection() {
   return (
     <section id="blog" className="section wrap" aria-labelledby="writing-title">
-      <SectionHead
-        eyebrow="Notes & essays"
-        title="Writing"
-        titleId="writing-title"
-        tight
-        note={<>Notes and essays on<br />things I find interesting.</>}
-      />
+      <SectionHead title="Writing" titleId="writing-title" />
       <PostList />
     </section>
   );

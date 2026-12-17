@@ -4,7 +4,7 @@ import SectionHead from './SectionHead';
 export default function Contact() {
   return (
     <section id="contact" className="section section--last wrap" aria-labelledby="contact-title">
-      <SectionHead eyebrow="Get in touch" title="Contact" titleId="contact-title" />
+      <SectionHead title="Contact" titleId="contact-title" />
       <div className="g">
         <div className="contact-list">
           {socials.map((social) => (

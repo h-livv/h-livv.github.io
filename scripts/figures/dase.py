@@ -8,7 +8,7 @@ Source (read only): ~/Projects/active/dase-lgt/data/m1/response/scan_S12.5664_ra
 Config of that file: 1024-site lattice, a = 0.025/m, strong field E = E_crit/4 (S = 4 pi),
 weak-to-strong amplitude ratio 0.1.
 
-Left: n(p, gamma) for strong + weak pulse, dot radius proportional to log10 n over 3 decades below
+Left: n(p, gamma) for strong + weak pulse, |p| <= 2 (all drawn modes), dot radius proportional to log10 n over 3 decades below
 the maximum, gamma upwards; below it, after a gap, one row for the strong pulse alone (pair_number[0],
 same scale), labelled "ref". Right (the highlight): pair_density / reference_pair_density against gamma.
 """
@@ -34,10 +34,13 @@ def load():
     assert n.shape[0] == gamma.size + 1
     order = np.argsort(p)
     p, n = p[order], n[:, order]
-    pmax = 3.2
+    # Crop to |p| <= 2: every mode outside lies more than 3 decades below the maximum and would draw
+    # no dot (checked below), so the crop removes only empty margin.
+    pmax = 2.0
+    full = np.clip(1 + np.log10(np.maximum(n, 1e-300) / n.max()) / 3.0, 0, 1)
     keep = (p >= -pmax) & (p <= pmax)
-    n = n[:, keep]
-    level = np.clip(1 + np.log10(np.maximum(n, 1e-300) / n.max()) / 3.0, 0, 1)
+    assert not (full[:, ~keep] * style.R_MAX >= style.R_MIN).any(), "the crop would drop drawn dots"
+    level = full[:, keep]
     return level, gamma, ratio, pmax
 
 
@@ -46,7 +49,7 @@ def draw(slot: str, data) -> Figure:
     fig = Figure(slot, "violet", ink_mix=0.45)
     W, H = fig.width, fig.height
     top, bottom = 10, H - 54
-    fx0, fx1 = 44, round(W * 0.60)
+    fx0, fx1 = 36, round(W * 0.60)
     fig.field(level[1:][::-1], (fx0, top, fx1, bottom))        # top row = largest gamma
     # the strong pulse alone: one lattice row, two rows below the field, sampled like the field
     ref_row = fig.snap(fx0, bottom)[0] + 4
