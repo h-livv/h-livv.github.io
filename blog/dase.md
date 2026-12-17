@@ -611,32 +611,9 @@ The fast component should therefore be implemented as an externally
 driven background or source coupled to the gauge field, not pictured as
 an ordinary laser wave propagating through the model.
 
-For a numerical study, the basic comparison would be:
-
-1.  Prepare the same initial electric-flux background in two
-    simulations.
-
-2.  Evolve one case with only the strong, slow field.
-
-3.  Evolve the other with the strong, slow field plus a weak, fast
-    pulse.
-
-4.  Compare the resulting fermionic excitations and the evolution of the
-    electric field.
-
-Useful observables could include the fermion density,
-particle--antiparticle correlations, electric-field energy, and the
-amount of electric-flux screening. In a gauge theory, defining particle
-number requires care, especially while the field is changing. It is
-therefore useful to compare more than one observable rather than relying
-on a single particle-number estimate.
-
-The semiclassical result of Schützhold et al. [10](#ref-schutzhold2008) gives a
-benchmark for pair production in a prescribed background. A lattice
-Schwinger-model simulation goes further: it includes the response of the
-gauge field and the backreaction of the produced particles. The two
-calculations are related, but they are not expected to give identical
-time evolution once backreaction becomes important.
+In the full Schwinger model the electric field is dynamical, so the
+fixed-background picture above is an approximation. How far it holds is
+a question for another post.
 
 # Summary
 
@@ -659,10 +636,6 @@ picture, this means that the fast pulse changes the dominant Euclidean
 trajectory and reduces its action. Since the probability depends
 exponentially on that action, the enhancement can be substantial even
 when the auxiliary field is weak.
-
-For the Schwinger model, the next step is to study how this enhanced
-production interacts with the dynamical electric field, including charge
-screening and backreaction.
 
 ## References
 
