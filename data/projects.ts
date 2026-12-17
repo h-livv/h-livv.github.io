@@ -64,7 +64,8 @@ export const projects: Project[] = [
   {
     title: 'Hadamard decomposition vs truncated SVD on GPT-2',
     slug: 'hadamard-gpt2-compression',
-    description: 'Five-stage comparison at equal storage on GPT-2 small.',
+    description:
+      'Compared at equal storage on GPT-2 small. On single matrices the spectrum picks the winner: SVD on steep spectra, Hadamard on flat ones.',
     href: 'https://github.com/h-livv/hadamard-gpt2-compression',
     date: 'Nov – Dec 2026',
     external: true,
@@ -186,10 +187,9 @@ export const projects: Project[] = [
   {
     title: 'Optimization',
     slug: 'optimization',
-    description: 'Simplex method with reduced costs in NumPy.',
+    description: 'Mathematical optimization methods implemented from scratch.',
     href: 'https://github.com/h-livv/optimization',
     date: 'Sep 2026',
-    status: 'Dormant',
     external: true,
     tier: 'earlier',
   },

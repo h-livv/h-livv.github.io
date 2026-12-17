@@ -67,7 +67,7 @@ export default function CollaborativeProjectLayout({
 
           {figure ? (
             <div className="proj-figure span-8">
-              <Figure figure={figure} numbered={false} eager sizes="(min-width: 1040px) 632px, 100vw" />
+              <Figure figure={figure} numbered={false} eager slot="page" />
             </div>
           ) : null}
         </section>

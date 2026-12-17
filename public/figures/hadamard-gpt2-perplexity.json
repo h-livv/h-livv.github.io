@@ -1,0 +1,116 @@
+{
+ "half": {
+  "width": 468,
+  "height": 293,
+  "labels": [
+   [
+    52,
+    285,
+    "middle",
+    "8"
+   ],
+   [
+    253.0,
+    285,
+    "middle",
+    "rank r"
+   ],
+   [
+    454,
+    285,
+    "end",
+    "256"
+   ],
+   [
+    40,
+    247.5,
+    "end",
+    "25.2"
+   ],
+   [
+    40,
+    70.9,
+    "end",
+    "10⁴"
+   ],
+   [
+    40,
+    12,
+    "start",
+    "perplexity"
+   ],
+   [
+    446,
+    230.2,
+    "end",
+    "45.2"
+   ]
+  ],
+  "metrics": {
+   "slot": "half",
+   "size": "468x293",
+   "dots": 105,
+   "pitch": 6.0,
+   "r_max_used": 3.85,
+   "ink_fraction": 0.0118,
+   "highlight_dots": 38
+  }
+ },
+ "mobile": {
+  "width": 350,
+  "height": 219,
+  "labels": [
+   [
+    52,
+    211,
+    "middle",
+    "8"
+   ],
+   [
+    194.0,
+    211,
+    "middle",
+    "rank r"
+   ],
+   [
+    336,
+    211,
+    "end",
+    "256"
+   ],
+   [
+    40,
+    179.6,
+    "end",
+    "25.2"
+   ],
+   [
+    40,
+    58.1,
+    "end",
+    "10⁴"
+   ],
+   [
+    40,
+    12,
+    "start",
+    "perplexity"
+   ],
+   [
+    328,
+    167.7,
+    "end",
+    "45.2"
+   ]
+  ],
+  "metrics": {
+   "slot": "mobile",
+   "size": "350x219",
+   "dots": 74,
+   "pitch": 6.0,
+   "r_max_used": 3.85,
+   "ink_fraction": 0.0158,
+   "highlight_dots": 27
+  }
+ }
+}

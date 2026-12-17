@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import Figure from './Figure';
-import type { FigureSpec } from '@/lib/figures';
+import type { FigureSlot, FigureSpec } from '@/lib/figures';
+import type { Thread } from '@/lib/threads';
 
 export const isExternal = (href: string) => /^(https?:)?\/\//.test(href) || href.startsWith('mailto:');
 
@@ -24,8 +25,8 @@ export function SmartLink({ href, className = '', children }: { href: string; cl
 
 /**
  * One part of an entry. Parts are rendered in the order given, which follows the content;
- * CSS `order` (see .entry-body in globals.css) gives every entry the same visual layout:
- * meta line, title, description, links.
+ * CSS (see .entry-body and .card in globals.css) gives every entry the same visual layout:
+ * figure, meta line, title, description, links.
  */
 export type EntryPart =
   | { area: 'date'; content: ReactNode }
@@ -66,37 +67,51 @@ function Part({ part, afterDate }: { part: EntryPart; afterDate: boolean }) {
 }
 
 /**
- * The project component. `featured`: text in columns 1–5 and the figure in 6–12 (text first
- * on small screens). `compact`: one archive row on the same grid.
+ * The project component, one card in three sizes.
+ * `feature`: the one wide entry, text in columns 1–5 and the figure in 6–12.
+ * `card`: figure on top, in a grid of cards (`half`: two up, `third`: three up); cards in a row
+ * share their row tracks, so figures, titles and descriptions line up.
+ * `thread` colours the entry's dot and figure number (see lib/threads.ts).
+ * `compact`: one archive row on the grid.
  */
 export default function Entry({
   density,
   parts,
   figure,
-  figureSrc,
+  slot = 'wide',
   figureAlt,
-  sizes = '(min-width: 760px) 550px, 100vw',
   eager = false,
+  thread,
 }: {
-  density: 'featured' | 'compact';
+  density: 'feature' | 'card' | 'compact';
+  thread?: Thread;
   parts: EntryPart[];
   figure?: FigureSpec;
-  figureSrc?: string;
+  slot?: FigureSlot;
   figureAlt?: string;
-  sizes?: string;
   eager?: boolean;
 }) {
-  const afterDate = parts.some((part) => part.area === 'date');
+  const t = thread ? { 'data-thread': thread } : {};
+  const afterDate = density !== 'compact' && parts.some((part) => part.area === 'date');
   const body = parts.map((part, i) => <Part key={i} part={part} afterDate={afterDate} />);
 
   if (density === 'compact') {
-    return <article className="entry entry--compact g">{body}</article>;
+    return <article className="entry entry--compact g" {...t}>{body}</article>;
   }
 
+  const fig = figure ? <Figure figure={figure} slot={slot} alt={figureAlt} eager={eager} /> : null;
+  if (density === 'card') {
+    return (
+      <article className="card" {...t}>
+        <div className="entry-body">{body}</div>
+        {fig}
+      </article>
+    );
+  }
   return (
-    <article className="entry entry--featured g">
+    <article className="entry entry--featured g" {...t}>
       <div className="entry-body">{body}</div>
-      {figure ? <Figure figure={figure} src={figureSrc} alt={figureAlt} sizes={sizes} eager={eager} /> : null}
+      {fig}
     </article>
   );
 }

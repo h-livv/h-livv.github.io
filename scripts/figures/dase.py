@@ -1,4 +1,4 @@
-"""Fig. — dynamically assisted Schwinger pair creation (current research entry).
+"""Fig. 1 — dynamically assisted Schwinger pair creation (current research entry).
 
 Source (read only): ~/Projects/active/dase-lgt/data/m1/response/scan_S12.5664_ratio+0.1.npz
   pair_number[0]      pair number per momentum mode after the strong Sauter pulse alone
@@ -8,77 +8,76 @@ Source (read only): ~/Projects/active/dase-lgt/data/m1/response/scan_S12.5664_ra
 Config of that file: 1024-site lattice, a = 0.025/m, strong field E = E_crit/4 (S = 4 pi),
 weak-to-strong amplitude ratio 0.1.
 
-Left: halftone of n(p, gamma), dot radius proportional to log10 n over 3 decades below the maximum.
-Bottom row: the strong pulse alone, same scale. Right (accent): pair_density / reference_pair_density.
+Left: n(p, gamma) for strong + weak pulse, dot radius proportional to log10 n over 3 decades below
+the maximum, gamma upwards; below it, after a gap, one row for the strong pulse alone (pair_number[0],
+same scale), labelled "ref". Right (the highlight): pair_density / reference_pair_density against gamma.
 """
-
-import math
 
 import numpy as np
 
-from halftone import LABEL, Plate, Region, load_npz, source
+import style
+from halftone import Axis, Figure, load_npz, source
 
 SRC = source("active", "dase-lgt", "data", "m1", "response", "scan_S12.5664_ratio+0.1.npz")
+SLOTS = ["wide", "mobile"]
 
 
-def main() -> None:
+def load():
     d = load_npz(SRC)
     n, p, gamma = d["pair_number"], d["momenta"], d["gamma"]
     ratio = d["pair_density"] / float(d["reference_pair_density"])
-
     # Row 0 must be the reference: its integrated yield must match reference_pair_density as the
     # other rows match pair_density (same constant of proportionality).
     k = d["pair_density"] / n[1:].sum(axis=1)
     k0 = float(d["reference_pair_density"]) / n[0].sum()
     assert np.allclose(k, k0, rtol=1e-6), "row 0 is not the strong-pulse-only reference"
     assert n.shape[0] == gamma.size + 1
-
     order = np.argsort(p)
     p, n = p[order], n[:, order]
     pmax = 3.2
     keep = (p >= -pmax) & (p <= pmax)
-    p, n = p[keep], n[:, keep]
+    n = n[:, keep]
+    level = np.clip(1 + np.log10(np.maximum(n, 1e-300) / n.max()) / 3.0, 0, 1)
+    return level, gamma, ratio, pmax
 
-    decades = 3.0
-    nmax = n.max()
-    level = np.clip(1 + np.log10(np.maximum(n, 1e-300) / nmax) / decades, 0, 1)
 
-    plate = Plate(width=960, height=600, pitch=12)
-    field = plate.region(100, 36, 556, 486)
-    scan = level[1:][::-1]                       # top row = largest gamma
-    plate.field(scan, field)
-    ref = plate.region(100, 522, 556, 534)       # one lattice row, below a gap: strong pulse alone
-    plate.field(level[:1], ref)
+def draw(slot: str, data) -> Figure:
+    level, gamma, ratio, pmax = data
+    fig = Figure(slot, "violet", ink_mix=0.45)
+    W, H = fig.width, fig.height
+    top, bottom = 10, H - 54
+    fx0, fx1 = 44, round(W * 0.60)
+    fig.field(level[1:][::-1], (fx0, top, fx1, bottom))        # top row = largest gamma
+    # the strong pulse alone: one lattice row, two rows below the field, sampled like the field
+    ref_row = fig.snap(fx0, bottom)[0] + 4
+    c0, c1 = fig.snap(fx0, 0)[1], fig.snap(fx1, 0)[1]
+    for col in range(c0, c1 + 1, style.FIELD_STEP):
+        f = (fig.x(col) - fx0) / (fx1 - fx0) * (level.shape[1] - 1)
+        i = int(np.clip(np.floor(f), 0, level.shape[1] - 2))
+        fig.site(ref_row, col, float(level[0, i] * (1 - (f - i)) + level[0, i + 1] * (f - i)))
 
-    top, bottom = plate.y(field.r0), plate.y(field.r1 - 1)
-    gy = lambda g: top + (gamma.max() - g) / (gamma.max() - gamma.min()) * (bottom - top)
+    gy = Axis(gamma.min(), gamma.max(), bottom, top)
+    px0, px1 = round(W * 0.70), W - 10
+    rx = Axis(1, ratio.max(), px0, px1)
+    fig.curve(rx(ratio), gy(gamma), tone="highlight")
+    fig.label(fx1 + 8, fig.y(ref_row) + 4, "ref", anchor="start")
 
-    # right panel (accent): total yield relative to the strong pulse alone, against gamma
-    panel = plate.region(640, 36, 930, 486)
-    xa, xb = plate.x(panel.c0), plate.x(panel.c1 - 1)
-    rx = lambda r: xa + (r - 1) / (ratio.max() - 1) * (xb - xa) if ratio.max() > 1 else xa
-    plate.polyline([rx(r) for r in ratio], [gy(g) for g in gamma], width=6.5, layer="accent")
-    plate.polyline([rx(1), rx(1)], [top, bottom], width=2.2, layer="ink", strength=0.32)
+    base = H - 8
+    fig.label(fx0 - 12, top + 9, f"{gamma.max():g}", anchor="end")
+    fig.label(fx0 - 12, bottom + 4, f"{gamma.min():g}", anchor="end")
+    fig.label(fx0 - 12, (top + bottom) / 2 + 4, "γ", anchor="end")
+    fig.label(fx0, base, f"−{pmax:g}", anchor="start")
+    fig.label((fx0 + fx1) / 2, base, "p/m", anchor="middle")
+    fig.label(fx1, base, f"{pmax:g}", anchor="end")
+    fig.label(px0, base, "×1", anchor="start")
+    fig.label(px1, base, f"×{ratio.max():.1f}", anchor="end")
+    return fig
 
-    # labels
-    left = plate.x(field.c0) - 18
-    plate.label(left, top + 7, "5", anchor="end")
-    plate.label(left, gy(math.pi / 2) + 7, "π/2", anchor="end")
-    plate.label(left, bottom + 7, "0.5", anchor="end")
-    plate.label(left - 46, (top + bottom) / 2 + 8, "γ", anchor="end", size=26)
-    xl, xr = plate.x(field.c0), plate.x(field.c1 - 1)
-    plate.label(xl, 584, f"−{pmax:g}", anchor="middle")
-    plate.label((xl + xr) / 2, 584, "p/m", anchor="middle")
-    plate.label(xr, 584, f"{pmax:g}", anchor="middle")
-    plate.label(xa, 584, "× 1", anchor="middle")
-    plate.label(xb, 584, f"× {ratio.max():.1f}", anchor="middle")
-    plate.rule(left + 8, gy(math.pi / 2), xb + 6, gy(math.pi / 2), dash="2 7")
 
-    plate.save(
-        "dase-pair-spectrum",
-        "Pair spectrum against combined Keldysh parameter, with the total enhancement over the strong pulse alone",
-        floor_region=[field, ref, panel],
-    )
+def main() -> None:
+    data = load()
+    for slot in SLOTS:
+        draw(slot, data).save("dase-pair-spectrum", "Pair spectrum against the combined Keldysh parameter, and the pair yield relative to the strong pulse alone")
 
 
 if __name__ == "__main__":

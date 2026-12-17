@@ -1,4 +1,4 @@
-"""Fig. — lattice Schwinger model simulation (QC4HEP).
+"""Fig. 3 — lattice Schwinger model simulation (QC4HEP).
 
 Source (read only): ~/Projects/archived/lattice-schwinger-qc/data/baseline/ed/charge_dynamics_n8.npz
   q_n[e, t, n]   staggered-site charge q_n(t) = (1/2)(<Z_n> + (-1)^(n+1)) on N = 8 sites,
@@ -6,61 +6,68 @@ Source (read only): ~/Projects/archived/lattice-schwinger-qc/data/baseline/ed/ch
   eps            0.5, 1.0, 1.5, 2.0
   times          0 .. 12 in steps of 0.1 (a = m = g = 1), exact diagonalisation
 
-One strip per field strength, sites top to bottom, time left to right.
-Dot radius proportional to |q_n| / max |q_n| over all four runs; filled dots are positive
-charge, rings are negative charge. No accent: the comparison between strips is the point.
+One strip per field strength, sites top to bottom, time left to right (every second lattice
+column). Dot radius proportional to |q_n| / max |q_n| over all four runs; filled dots are positive
+charge, rings negative. No highlight: no single element is the point. Strips are stacked on the desktop slot and
+set two by two on the narrow mobile slot, where four stacked strips do not fit.
 """
 
 import numpy as np
 
-from halftone import Plate, load_npz, source
+import style
+from halftone import Figure, load_npz, source
 
 SRC = source("archived", "lattice-schwinger-qc", "data", "baseline", "ed", "charge_dynamics_n8.npz")
+SLOTS = ["half", "mobile"]
 
 
-def main() -> None:
-    d = load_npz(SRC)
+def draw(slot: str, d) -> Figure:
     q, eps, t = d["q_n"], d["eps"], d["times"]
     n_sites = int(d["N"])
     assert q.shape == (eps.size, t.size, n_sites)
     scale = np.abs(q).max()
 
-    plate = Plate(width=960, height=600, pitch=12)
-    left, right = 150, 930
-    strip_h = n_sites * plate.pitch
-    gap = 36
-    total = eps.size * strip_h + (eps.size - 1) * gap
-    top = (600 - total) / 2 - 10
-    regions = []
-    for e in range(eps.size):
-        y0 = top + e * (strip_h + gap)
-        region = plate.region(left, y0, right, y0 + strip_h - 1)
-        assert region.rows == n_sites
-        # resample time onto the strip's columns; keep every site as its own row
-        cols = np.linspace(0, t.size - 1, region.cols)
-        idx0 = np.floor(cols).astype(int)
-        idx1 = np.minimum(idx0 + 1, t.size - 1)
-        frac = cols - idx0
-        series = q[e][idx0] * (1 - frac)[:, None] + q[e][idx1] * frac[:, None]   # (cols, sites)
-        for col in range(region.cols):
+    fig = Figure(slot, "violet")
+    W, H = fig.width, fig.height
+    P = style.PITCH
+    strip = n_sites * P
+    if slot == "mobile":
+        grid = [(0, 0), (0, 1), (1, 0), (1, 1)]         # (row, col) of each strip
+        gap_y, n_rows, n_cols = 30, 2, 2
+        left, right, gap_x = 34, W - 8, 30
+    else:
+        grid = [(i, 0) for i in range(eps.size)]
+        gap_y, n_rows, n_cols = 18, eps.size, 1
+        left, right, gap_x = 40, W - 10, 0
+    width = (right - left - (n_cols - 1) * gap_x) / n_cols
+    total = n_rows * strip + (n_rows - 1) * gap_y
+    top = (H - 22 - total) / 2
+
+    for e, (gr, gc) in enumerate(grid):
+        x0 = left + gc * (width + gap_x)
+        y0 = top + gr * (strip + gap_y)
+        r0, c0 = fig.snap(x0, y0)
+        _, c1 = fig.snap(x0 + width, y0)
+        cols = list(range(c0, c1 + 1, style.CURVE_STEP))
+        ti = np.round(np.linspace(0, t.size - 1, len(cols))).astype(int)
+        for col, k in zip(cols, ti):
             for site in range(n_sites):
-                value = series[col, site] / scale
-                plate.site(region.r0 + site, region.c0 + col, abs(value), ring=value < 0)
-        regions.append(region)
-        mid = (plate.y(region.r0) + plate.y(region.r1 - 1)) / 2
-        plate.label(plate.x(region.c0) - 22, mid + 8, f"ε = {eps[e]:g}", anchor="end")
+                v = q[e, k, site] / scale
+                fig.site(r0 + site, col, abs(v), ring=v < 0)
+        mid = fig.y(r0) + strip / 2 - P / 2 + 4
+        fig.label(fig.x(c0) - 10, mid, f"{eps[e]:g}", anchor="end")
 
-    last = regions[-1]
-    base = plate.y(last.r1 - 1) + 44
-    plate.label(plate.x(last.c0), base, f"t = {t[0]:g}", anchor="middle")
-    plate.label(plate.x(last.c1 - 1), base, f"{t[-1]:g}", anchor="middle")
-    plate.label((plate.x(last.c0) + plate.x(last.c1 - 1)) / 2, base, "time →", anchor="middle")
+    base = H - 8
+    fig.label(8, base, "ε", anchor="start")
+    fig.label(left, base, "t = 0", anchor="start")
+    fig.label(right, base, f"{t[-1]:g}", anchor="end")
+    return fig
 
-    plate.save(
-        "lattice-schwinger-charge",
-        "Local charge on an 8-site lattice Schwinger model after a field quench, for four field strengths",
-        floor_region=regions,
-    )
+
+def main() -> None:
+    d = load_npz(SRC)
+    for slot in SLOTS:
+        draw(slot, d).save("lattice-schwinger-charge", "Local charge on an 8-site lattice Schwinger model after a field quench, for four field strengths")
 
 
 if __name__ == "__main__":

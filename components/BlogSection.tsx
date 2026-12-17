@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { getAllPosts } from '@/lib/blog';
 import { readingMinutes } from '@/lib/readingTime';
+import { postThreadOf } from '@/lib/threads';
 import SectionHead from './SectionHead';
 
 /** The list of posts, shared by the home page and the Writing index. */
@@ -11,7 +12,7 @@ export function PostList({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
   return (
     <div className="list list--closed">
       {posts.map((post) => (
-        <article key={post.slug} className="post-row g">
+        <article key={post.slug} className="post-row g" data-thread={postThreadOf(post.slug)}>
           <div>
             <Heading className="post-title">
               <Link href={post.href}>{post.title}</Link>
@@ -32,6 +33,7 @@ export default function BlogSection() {
         eyebrow="Notes & essays"
         title="Writing"
         titleId="writing-title"
+        tight
         note={<>Notes and essays on<br />things I find interesting.</>}
       />
       <PostList />

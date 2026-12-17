@@ -40,7 +40,7 @@ export default function TempestPage() {
           </p>
           <span className="proj-status">Archived</span>
           <div className="proj-figure span-8">
-            <Figure figure={figures.tempest} numbered={false} eager sizes="(min-width: 1040px) 632px, 100vw" />
+            <Figure figure={figures.tempest} numbered={false} eager slot="page" />
           </div>
         </section>
 

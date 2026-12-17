@@ -1,0 +1,68 @@
+{
+ "half": {
+  "width": 468,
+  "height": 293,
+  "labels": [
+   [
+    59.0,
+    33.5,
+    "end",
+    "51"
+   ],
+   [
+    59.0,
+    237.5,
+    "end",
+    "1071"
+   ],
+   [
+    135.0,
+    285,
+    "middle",
+    "a = 1022"
+   ]
+  ],
+  "metrics": {
+   "slot": "half",
+   "size": "468x293",
+   "dots": 1028,
+   "pitch": 6.0,
+   "r_max_used": 3.85,
+   "ink_fraction": 0.0137,
+   "highlight_dots": 1
+  }
+ },
+ "mobile": {
+  "width": 350,
+  "height": 219,
+  "labels": [
+   [
+    36.0,
+    38.5,
+    "end",
+    "51"
+   ],
+   [
+    36.0,
+    164.5,
+    "end",
+    "1059"
+   ],
+   [
+    112.0,
+    211,
+    "middle",
+    "a = 1022"
+   ]
+  ],
+  "metrics": {
+   "slot": "mobile",
+   "size": "350x219",
+   "dots": 1028,
+   "pitch": 6.0,
+   "r_max_used": 3.85,
+   "ink_fraction": 0.0246,
+   "highlight_dots": 1
+  }
+ }
+}
