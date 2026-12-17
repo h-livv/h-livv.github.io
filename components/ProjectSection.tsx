@@ -46,15 +46,8 @@ function ProjectEntry({ project, layout }: { project: Project; layout: 'selected
 export default function ProjectSection() {
   return (
     <div id="work">
-      <section className="section section--lead wrap" aria-labelledby="current-title">
-        <SectionHead
-          eyebrow="Current research"
-          title="Computational Physics"
-          titleId="current-title"
-          thread="violet"
-          note={<>Research at BITS Goa.</>}
-          noteUnder
-        />
+      <section className="section wrap" aria-labelledby="current-title">
+        <SectionHead title="Current research" titleId="current-title" />
         <div>
           {currentResearch.map((entry, index) => (
             <Entry
@@ -83,8 +76,8 @@ export default function ProjectSection() {
         </div>
       </section>
 
-      <section className="section section--lead wrap" aria-labelledby="selected-title">
-        <SectionHead eyebrow="Research & code" title="Selected work." titleId="selected-title" />
+      <section className="section wrap" aria-labelledby="selected-title">
+        <SectionHead title="Selected work" titleId="selected-title" />
         <div className="cards cards--half">
           {selectedWork.map((project) => (
             <ProjectEntry key={project.slug} project={project} layout="selected" />

@@ -3,7 +3,7 @@ colours, sizes and type from here; no figure sets its own.
 
 Colours mirror the site tokens in app/globals.css (the thread colours, --underline, --text-3).
 The dots carry them literally; labels carry no style at all: components/Figure.tsx draws them as
-live SVG text and .fig-labels in globals.css sets them in the site mono at 13px in --text-3.
+live SVG text and .fig-labels in globals.css sets them in the site font at 13px in --text-3.
 """
 
 # ---- colour -------------------------------------------------------------------------------
@@ -36,6 +36,7 @@ def tones(thread: str, ink_mix: float = INK_MIX) -> dict[str, str]:
     return {"ink": mix(NEUTRAL, colour, ink_mix), "highlight": colour, "context": CONTEXT}
 
 # ---- type (set on the page by CSS; recorded here because the layouts are planned around it) -
+LABEL_FONT = "Source Serif 4"   # the site's one family (--serif); set on the page by CSS
 LABEL_SIZE = 13        # px as displayed: the caption's size, at every slot
 
 # ---- the dot lattice (CSS px as displayed) ------------------------------------------------

@@ -20,9 +20,8 @@ export default function Home() {
       <main className="flex-1">
         <div className="intro wrap g">
           <Hero />
-          <section id="about" className="about" aria-labelledby="about-title">
-            <h2 id="about-title" className="about-title">About</h2>
-            <p>
+          <section id="about" className="about" aria-label="About">
+                        <p>
               Mathematics and ECE at BITS Goa. Currently working on quantum simulation of lattice gauge theories, with work in computational physics, cryptography and interpretability.
             </p>
           </section>

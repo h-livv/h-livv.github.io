@@ -29,7 +29,7 @@ radius. Each figure is drawn at the size of its slot (`wide` 550 × 344, `half` 
 `mobile` 350 × 219 below 760px) on a transparent background.
 
 Labels are not drawn into the files. `<name>.json` lists them per slot, and
-`components/Figure.tsx` sets them as live SVG text in the site mono, 13px, tertiary.
+`components/Figure.tsx` sets them as live SVG text in the site font (Source Serif 4), 13px, tertiary.
 
 ## Regenerate
 

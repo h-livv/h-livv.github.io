@@ -1,22 +1,13 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, EB_Garamond } from "next/font/google";
+import { Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import "katex/dist/katex.min.css";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-});
-
-const garamond = EB_Garamond({
-  variable: "--font-garamond",
+const sourceSerif = Source_Serif_4({
+  variable: "--font-source-serif",
   subsets: ["latin"],
   style: ["normal", "italic"],
+  axes: ["opsz"],
 });
 
 const description =
@@ -57,7 +48,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable} ${garamond.variable} h-full antialiased`}
+      className={`${sourceSerif.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <script

@@ -17,7 +17,7 @@ Output, per figure, in public/figures/:
                       no frame, no text. The page shows it with <img> (or <picture>, for the mobile slot).
   <name>.json         per slot: size, the labels (x, y of the baseline, anchor, text) and the
                       measured metrics. components/Figure.tsx draws the labels as live SVG <text>
-                      over the dots, so they are set in the site's mono font at 13px in the
+                      over the dots, so they are set in the site's font at 13px in the
                       tertiary colour by CSS, never scaled.
 Only NumPy is needed.
 """
