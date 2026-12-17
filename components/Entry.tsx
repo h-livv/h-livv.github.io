@@ -10,13 +10,13 @@ export function SmartLink({ href, className = '', children }: { href: string; cl
   if (isExternal(href)) {
     const web = !href.startsWith('mailto:');
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={`${className}${web ? ' ext' : ''}`}>
+      <a href={href} target="_blank" rel="noopener noreferrer" className={`${className}${web ? ' ext' : ''}`.trim()}>
         {children}
       </a>
     );
   }
   return (
-    <Link href={href} className={className}>
+    <Link href={href} className={className || undefined}>
       {children}
     </Link>
   );
@@ -24,7 +24,8 @@ export function SmartLink({ href, className = '', children }: { href: string; cl
 
 /**
  * One part of an entry. Parts are rendered in the order given, which follows the content;
- * CSS grid areas (see .entry-body in globals.css) give every entry the same visual layout.
+ * CSS `order` (see .entry-body in globals.css) gives every entry the same visual layout:
+ * meta line, title, description, links.
  */
 export type EntryPart =
   | { area: 'date'; content: ReactNode }
@@ -34,18 +35,18 @@ export type EntryPart =
   | { area: 'desc'; content: ReactNode }
   | { area: 'links'; links: { label: string; href: string }[] };
 
-function Part({ part, inRowLink }: { part: EntryPart; inRowLink: boolean }) {
+function Part({ part, afterDate }: { part: EntryPart; afterDate: boolean }) {
   switch (part.area) {
     case 'date':
-      return <p className="e-date num">{part.content}</p>;
+      return <p className="e-date">{part.content}</p>;
     case 'status':
-      return <p className="e-status">{part.content}</p>;
+      return <p className={afterDate ? 'e-status e-status--after' : 'e-status'}>{part.content}</p>;
     case 'meta':
       return <p className="e-meta">{part.content}</p>;
     case 'title':
       return (
         <h3 className="e-title">
-          {part.href && !inRowLink ? <SmartLink href={part.href}>{part.content}</SmartLink> : part.content}
+          {part.href ? <SmartLink href={part.href}>{part.content}</SmartLink> : part.content}
           {part.tag}
         </h3>
       );
@@ -54,25 +55,19 @@ function Part({ part, inRowLink }: { part: EntryPart; inRowLink: boolean }) {
     case 'links':
       return (
         <p className="e-links">
-          {part.links.map((link) =>
-            inRowLink ? (
-              <span key={link.href} className={isExternal(link.href) ? 'ext' : undefined}>
-                {link.label}
-              </span>
-            ) : (
-              <SmartLink key={link.href} href={link.href} className="link">
-                {link.label}
-              </SmartLink>
-            ),
-          )}
+          {part.links.map((link) => (
+            <SmartLink key={link.href} href={link.href} className="link">
+              {link.label}
+            </SmartLink>
+          ))}
         </p>
       );
   }
 }
 
 /**
- * The project component. `featured` shows a figure beside (wide containers) or above
- * (narrow containers) the text; `compact` is a single archive line, linked as a whole.
+ * The project component. `featured`: text in columns 1–5 and the figure in 6–12 (text first
+ * on small screens). `compact`: one archive row on the same grid.
  */
 export default function Entry({
   density,
@@ -80,8 +75,7 @@ export default function Entry({
   figure,
   figureSrc,
   figureAlt,
-  rowHref,
-  sizes = '(min-width: 1100px) 540px, 100vw',
+  sizes = '(min-width: 760px) 550px, 100vw',
   eager = false,
 }: {
   density: 'featured' | 'compact';
@@ -89,37 +83,20 @@ export default function Entry({
   figure?: FigureSpec;
   figureSrc?: string;
   figureAlt?: string;
-  rowHref?: string;
   sizes?: string;
   eager?: boolean;
 }) {
+  const afterDate = parts.some((part) => part.area === 'date');
+  const body = parts.map((part, i) => <Part key={i} part={part} afterDate={afterDate} />);
+
   if (density === 'compact') {
-    const body = parts.map((part, i) => <Part key={i} part={part} inRowLink={Boolean(rowHref)} />);
-    return (
-      <article className="entry entry--compact">
-        {rowHref ? (
-          isExternal(rowHref) ? (
-            <a href={rowHref} target="_blank" rel="noopener noreferrer">{body}</a>
-          ) : (
-            <Link href={rowHref}>{body}</Link>
-          )
-        ) : (
-          <div>{body}</div>
-        )}
-      </article>
-    );
+    return <article className="entry entry--compact g">{body}</article>;
   }
 
   return (
-    <article className="entry entry--featured">
-      <div className="entry-inner">
-        {figure ? <Figure figure={figure} src={figureSrc} alt={figureAlt} sizes={sizes} eager={eager} /> : null}
-        <div className="entry-body">
-          {parts.map((part, i) => (
-            <Part key={i} part={part} inRowLink={false} />
-          ))}
-        </div>
-      </div>
+    <article className="entry entry--featured g">
+      <div className="entry-body">{body}</div>
+      {figure ? <Figure figure={figure} src={figureSrc} alt={figureAlt} sizes={sizes} eager={eager} /> : null}
     </article>
   );
 }

@@ -1,6 +1,9 @@
 import type { ReactNode } from 'react';
 
-/** Section heading: an optional small label above a serif title, with an optional note. */
+/**
+ * Section header, the same template for every section: an optional label above a serif H2
+ * in columns 1–8, an optional note right-aligned in columns 9–12 on the H2's baseline.
+ */
 export default function SectionHead({
   eyebrow,
   title,
@@ -13,7 +16,7 @@ export default function SectionHead({
   note?: ReactNode;
 }) {
   return (
-    <header className="section-head">
+    <header className="section-head g">
       <div>
         {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
         <h2 id={titleId} className="section-title">

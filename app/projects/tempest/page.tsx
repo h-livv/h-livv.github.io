@@ -39,8 +39,8 @@ export default function TempestPage() {
             A computational physics laboratory for numerical methods, PDE simulation, and scientific machine learning.
           </p>
           <span className="proj-status">Archived</span>
-          <div className="proj-figure" style={{ maxWidth: Math.round(figures.tempest.width * 1.4) }}>
-            <Figure figure={figures.tempest} numbered={false} natural eager sizes="(min-width: 1164px) 1100px, 100vw" />
+          <div className="proj-figure span-8">
+            <Figure figure={figures.tempest} numbered={false} eager sizes="(min-width: 1040px) 632px, 100vw" />
           </div>
         </section>
 

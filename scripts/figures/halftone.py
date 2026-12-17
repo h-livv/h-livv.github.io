@@ -29,9 +29,9 @@ import numpy as np
 # Keep in step with the site tokens in app/globals.css.
 INK = "#dcddd8"
 FLOOR = "#e6e6e3"
-LABEL = "#9b9e99"
-ACCENT = "#6fc9b8"
-FONT = "ui-monospace, 'SF Mono', Menlo, Consolas, monospace"
+LABEL = "#8f9396"
+ACCENT = "#5fd4be"
+FONT = "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace"
 
 PROJECTS = Path(os.environ.get("PROJECTS_DIR", Path.home() / "Projects"))
 SITE = Path(__file__).resolve().parents[2]

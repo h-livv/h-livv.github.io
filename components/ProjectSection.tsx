@@ -3,9 +3,7 @@ import { figureFor } from '@/lib/figures';
 import Entry, { isExternal, type EntryPart } from './Entry';
 import SectionHead from './SectionHead';
 
-const WIDE = '(min-width: 1164px) 620px, (min-width: 760px) 58vw, 100vw';
-const HALF = '(min-width: 1164px) 530px, (min-width: 900px) 46vw, 100vw';
-const THIRD = '(min-width: 1164px) 340px, (min-width: 900px) 30vw, (min-width: 600px) 46vw, 100vw';
+const FIG = '(min-width: 1040px) 550px, (min-width: 760px) 55vw, 100vw';
 
 /** Destination labels exactly as the content has always named them. */
 function linksOf(project: Project) {
@@ -15,7 +13,7 @@ function linksOf(project: Project) {
 }
 
 /** A Project rendered as an Entry: featured when it has a figure, compact otherwise. */
-function ProjectEntry({ project, layout, sizes }: { project: Project; layout: 'selected' | 'physics'; sizes: string }) {
+function ProjectEntry({ project, layout }: { project: Project; layout: 'selected' | 'physics' }) {
   const figure = figureFor(project.slug);
   // part order follows the order this content has always been read in
   const parts: EntryPart[] =
@@ -41,7 +39,7 @@ function ProjectEntry({ project, layout, sizes }: { project: Project; layout: 's
       figure={figure}
       figureSrc={project.image ?? figure?.src}
       figureAlt={project.image ? project.description ?? project.title : ''}
-      sizes={sizes}
+      sizes={FIG}
     />
   );
 }
@@ -49,20 +47,20 @@ function ProjectEntry({ project, layout, sizes }: { project: Project; layout: 's
 export default function ProjectSection() {
   return (
     <div id="work">
-      <section className="section section--tight wrap" aria-labelledby="current-title">
+      <section className="section section--first wrap" aria-labelledby="current-title">
         <SectionHead
           eyebrow="Current research"
           title="Computational Physics"
           titleId="current-title"
           note={<>Research at BITS Goa.</>}
         />
-        <div className="stack">
+        <div className="list">
           {currentResearch.map((entry, index) => (
             <Entry
               key={`${entry.title}-${index}`}
               density={figureFor(entry.href) ? 'featured' : 'compact'}
               figure={figureFor(entry.href)}
-              sizes={WIDE}
+              sizes={FIG}
               eager
               parts={[
                 { area: 'title', content: entry.title, href: entry.href },
@@ -85,18 +83,18 @@ export default function ProjectSection() {
 
       <section className="section wrap" aria-labelledby="selected-title">
         <SectionHead eyebrow="Research & code" title="Selected work." titleId="selected-title" />
-        <div className="grid-2">
+        <div className="list">
           {selectedWork.map((project) => (
-            <ProjectEntry key={project.slug} project={project} layout="selected" sizes={HALF} />
+            <ProjectEntry key={project.slug} project={project} layout="selected" />
           ))}
         </div>
       </section>
 
       <section className="section wrap" aria-labelledby="physics-title">
         <SectionHead title={'Computational Physics & Simulation'} titleId="physics-title" />
-        <div className="grid-3">
+        <div className="list">
           {physicsSimulations.map((project) => (
-            <ProjectEntry key={project.slug} project={project} layout="physics" sizes={THIRD} />
+            <ProjectEntry key={project.slug} project={project} layout="physics" />
           ))}
         </div>
       </section>

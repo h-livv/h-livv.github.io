@@ -2,7 +2,7 @@ export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="wrap">
-        <p className="footer-note">
+        <p>
           © {new Date().getFullYear()} Harliv Singh
         </p>
       </div>

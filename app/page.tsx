@@ -19,7 +19,8 @@ export default function Home() {
     <>
       <Navbar />
       <main className="flex-1">
-        <div className="intro wrap">
+        <div className="intro wrap g">
+          <div className="intro-flow">
           <Hero />
           <section id="about" className="about" aria-labelledby="about-title">
             <h2 id="about-title" className="about-title">About</h2>
@@ -35,6 +36,7 @@ export default function Home() {
               ))}
             </div>
           </section>
+          </div>
         </div>
 
         <ProjectSection />
