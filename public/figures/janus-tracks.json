@@ -1,0 +1,20 @@
+{
+ "third": {
+  "width": 304,
+  "height": 190,
+  "labels": [],
+  "format": "webp"
+ },
+ "page": {
+  "width": 632,
+  "height": 395,
+  "labels": [],
+  "format": "webp"
+ },
+ "mobile": {
+  "width": 350,
+  "height": 219,
+  "labels": [],
+  "format": "webp"
+ }
+}

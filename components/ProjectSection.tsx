@@ -1,9 +1,8 @@
 import { currentResearch, physicsSimulations, selectedWork, type Project } from '../data/projects';
 import { figureFor } from '@/lib/figures';
+import { threadOf } from '@/lib/threads';
 import Entry, { isExternal, type EntryPart } from './Entry';
 import SectionHead from './SectionHead';
-
-const FIG = '(min-width: 1040px) 550px, (min-width: 760px) 55vw, 100vw';
 
 /** Destination labels exactly as the content has always named them. */
 function linksOf(project: Project) {
@@ -12,7 +11,7 @@ function linksOf(project: Project) {
   return [{ label: project.linkLabel ?? (isExternal(project.href) || project.external ? 'Repository' : 'Project'), href: project.href }];
 }
 
-/** A Project rendered as an Entry: featured when it has a figure, compact otherwise. */
+/** A Project rendered as a card: two up in Selected work, three up in Physics. */
 function ProjectEntry({ project, layout }: { project: Project; layout: 'selected' | 'physics' }) {
   const figure = figureFor(project.slug);
   // part order follows the order this content has always been read in
@@ -34,12 +33,12 @@ function ProjectEntry({ project, layout }: { project: Project; layout: 'selected
         ];
   return (
     <Entry
-      density={figure ? 'featured' : 'compact'}
+      density="card"
+      thread={threadOf(project.slug)}
       parts={parts}
       figure={figure}
-      figureSrc={project.image ?? figure?.src}
+      slot={layout === 'selected' ? 'half' : 'third'}
       figureAlt={project.image ? project.description ?? project.title : ''}
-      sizes={FIG}
     />
   );
 }
@@ -47,20 +46,23 @@ function ProjectEntry({ project, layout }: { project: Project; layout: 'selected
 export default function ProjectSection() {
   return (
     <div id="work">
-      <section className="section section--first wrap" aria-labelledby="current-title">
+      <section className="section section--lead wrap" aria-labelledby="current-title">
         <SectionHead
           eyebrow="Current research"
           title="Computational Physics"
           titleId="current-title"
+          thread="violet"
           note={<>Research at BITS Goa.</>}
+          noteUnder
         />
-        <div className="list">
+        <div>
           {currentResearch.map((entry, index) => (
             <Entry
               key={`${entry.title}-${index}`}
-              density={figureFor(entry.href) ? 'featured' : 'compact'}
+              density={figureFor(entry.href) ? 'feature' : 'compact'}
               figure={figureFor(entry.href)}
-              sizes={FIG}
+              thread={threadOf(entry.href)}
+              slot="wide"
               eager
               parts={[
                 { area: 'title', content: entry.title, href: entry.href },
@@ -81,9 +83,9 @@ export default function ProjectSection() {
         </div>
       </section>
 
-      <section className="section wrap" aria-labelledby="selected-title">
+      <section className="section section--lead wrap" aria-labelledby="selected-title">
         <SectionHead eyebrow="Research & code" title="Selected work." titleId="selected-title" />
-        <div className="list">
+        <div className="cards cards--half">
           {selectedWork.map((project) => (
             <ProjectEntry key={project.slug} project={project} layout="selected" />
           ))}
@@ -92,7 +94,7 @@ export default function ProjectSection() {
 
       <section className="section wrap" aria-labelledby="physics-title">
         <SectionHead title={'Computational Physics & Simulation'} titleId="physics-title" />
-        <div className="list">
+        <div className="cards cards--third">
           {physicsSimulations.map((project) => (
             <ProjectEntry key={project.slug} project={project} layout="physics" />
           ))}
