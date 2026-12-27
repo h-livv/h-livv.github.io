@@ -26,29 +26,35 @@ export interface FigureSpec {
 }
 
 export const figures: Record<string, FigureSpec> = {
+  '/blog/dase': {
+    name: 'dase-assisted-yield',
+    kind: 'data',
+    order: 1,
+    caption: 'Free fermions, zero-momentum mode: pair probability against γ, for both pulses together, the sum of separate runs, and the strong pulse alone.',
+  },
   'pairing-mask-cryptanalysis': {
     name: 'cryptanalysis-curve',
     kind: 'illustration',
     order: 2,
     caption: 'Illustration: y² = x³ + 4 over ℝ and over F₄₇.',
   },
+  'schwinger-pair-production': {
+    name: 'schwinger-exponent',
+    kind: 'data',
+    order: 3,
+    caption: 'Constant field: ln P against m²/eE, with a fitted slope of −3.142 against the predicted −π.',
+  },
   'lattice-schwinger-qc': {
     name: 'lattice-schwinger-charge',
     kind: 'data',
-    order: 3,
+    order: 4,
     caption: 'Site charge after a quench, by field ε; rings negative.',
   },
-  'hadamard-gpt2-compression': {
-    name: 'hadamard-gpt2-perplexity',
-    kind: 'data',
-    order: 4,
-    caption: 'Perplexity at equal storage (SVD rank 2r, Hadamard rank r).',
-  },
-  'laguerre-irreducibility': {
-    name: 'laguerre-irreducibility',
+  theseus: {
+    name: 'theseus-grooming',
     kind: 'data',
     order: 5,
-    caption: 'a ≤ 1078; reducible cases ringed; extension past 1000 enlarged.',
+    caption: 'Grooming with each of 388 active neurons removed on its own; only removing aBN1 stops it.',
   },
   penrose: {
     name: 'penrose-render',

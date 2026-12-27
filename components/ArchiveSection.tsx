@@ -1,14 +1,23 @@
-import { archive } from '../data/projects';
+import { archive, type Project } from '../data/projects';
 import Entry from './Entry';
 import { threadOf } from '@/lib/threads';
 import SectionHead from './SectionHead';
 
-export default function ArchiveSection() {
+/** A compact list of projects: the Archive by default, and the Coursework section. */
+export default function ArchiveSection({
+  title = 'Archive',
+  id = 'archive',
+  items = archive,
+}: {
+  title?: string;
+  id?: string;
+  items?: Project[];
+}) {
   return (
-    <section id="archive" className="section wrap" aria-labelledby="archive-title">
-      <SectionHead title="Archive" titleId="archive-title" />
+    <section id={id} className="section wrap" aria-labelledby={`${id}-title`}>
+      <SectionHead title={title} titleId={`${id}-title`} />
       <div className="list list--closed">
-        {archive.map((project) => (
+        {items.map((project) => (
           <Entry
             key={project.slug}
             density="compact"

@@ -1,0 +1,128 @@
+{
+ "wide": {
+  "width": 550,
+  "height": 344,
+  "labels": [
+   [
+    52,
+    336,
+    "middle",
+    "0.5"
+   ],
+   [
+    253.0,
+    336,
+    "middle",
+    "γ"
+   ],
+   [
+    454,
+    336,
+    "middle",
+    "5"
+   ],
+   [
+    38,
+    70.2,
+    "end",
+    "10⁻⁴"
+   ],
+   [
+    38,
+    230.3,
+    "end",
+    "10⁻⁵"
+   ],
+   [
+    466,
+    50.9,
+    "start",
+    "together"
+   ],
+   [
+    466,
+    93.9,
+    "start",
+    "separately"
+   ],
+   [
+    466,
+    295.0,
+    "start",
+    "strong alone"
+   ]
+  ],
+  "metrics": {
+   "slot": "wide",
+   "size": "550x344",
+   "dots": 105,
+   "pitch": 6.0,
+   "r_max_used": 3.85,
+   "ink_fraction": 0.0092,
+   "highlight_dots": 36
+  }
+ },
+ "mobile": {
+  "width": 350,
+  "height": 219,
+  "labels": [
+   [
+    44,
+    211,
+    "middle",
+    "0.5"
+   ],
+   [
+    145.0,
+    211,
+    "middle",
+    "γ"
+   ],
+   [
+    246,
+    211,
+    "middle",
+    "5"
+   ],
+   [
+    30,
+    49.6,
+    "end",
+    "10⁻⁴"
+   ],
+   [
+    30,
+    141.1,
+    "end",
+    "10⁻⁵"
+   ],
+   [
+    258,
+    38.5,
+    "start",
+    "together"
+   ],
+   [
+    258,
+    63.1,
+    "start",
+    "separately"
+   ],
+   [
+    258,
+    178.1,
+    "start",
+    "strong alone"
+   ]
+  ],
+  "metrics": {
+   "slot": "mobile",
+   "size": "350x219",
+   "dots": 58,
+   "pitch": 6.0,
+   "r_max_used": 3.85,
+   "ink_fraction": 0.0155,
+   "highlight_dots": 21
+  }
+ }
+}

@@ -19,7 +19,7 @@ export const socials: SocialLink[] = [
   },
   {
     name: 'Email',
-    href: 'mailto:harliv.research@gmail.com',
+    href: 'mailto:sh.harliv@gmail.com',
     icon: Mail
   }
 ];

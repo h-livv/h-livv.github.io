@@ -11,12 +11,12 @@ const sourceSerif = Source_Serif_4({
 });
 
 const description =
-  "Harliv Singh is a mathematics and ECE student at BITS Pilani, Goa, working on quantum simulation of lattice gauge theories and scientific computing.";
+  "Harliv Singh is a mathematics and ECE student at BITS Pilani, Goa, working on strong-field QFT and lattice gauge theory.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://harliv.dev"),
   title: {
-    default: "Harliv Singh | Quantum Simulation & Scientific Computing",
+    default: "Harliv Singh | Lattice Field Theory & Computational Physics",
     template: "%s | Harliv Singh",
   },
   description,
@@ -30,14 +30,14 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
   openGraph: {
-    title: "Harliv Singh | Quantum Simulation & Scientific Computing",
+    title: "Harliv Singh | Lattice Field Theory & Computational Physics",
     description,
     url: "https://harliv.dev/",
     siteName: "Harliv Singh",
     type: "website",
-    images: [{ url: "/images/social-card.png", width: 1200, height: 630, alt: "Harliv Singh — Mathematics, AI & Computational Research" }],
+    images: [{ url: "/images/social-card.png", width: 1200, height: 630, alt: "Harliv Singh" }],
   },
-  twitter: { card: "summary_large_image", title: "Harliv Singh | Quantum Simulation & Scientific Computing", description, images: ["/images/social-card.png"] },
+  twitter: { card: "summary_large_image", title: "Harliv Singh | Lattice Field Theory & Computational Physics", description, images: ["/images/social-card.png"] },
 };
 
 export default function RootLayout({

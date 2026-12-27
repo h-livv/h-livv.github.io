@@ -1,0 +1,104 @@
+{
+ "half": {
+  "width": 468,
+  "height": 293,
+  "labels": [
+   [
+    247.0,
+    285,
+    "middle",
+    "neuron removed, sorted"
+   ],
+   [
+    454,
+    285,
+    "end",
+    "388"
+   ],
+   [
+    26,
+    133.8,
+    "end",
+    "23.2"
+   ],
+   [
+    26,
+    263.0,
+    "end",
+    "0"
+   ],
+   [
+    26,
+    22,
+    "start",
+    "spikes/s"
+   ],
+   [
+    52.0,
+    263.0,
+    "start",
+    "aBN1"
+   ]
+  ],
+  "metrics": {
+   "slot": "half",
+   "size": "468x293",
+   "dots": 97,
+   "pitch": 6.0,
+   "r_max_used": 3.85,
+   "ink_fraction": 0.0077,
+   "highlight_dots": 1
+  }
+ },
+ "mobile": {
+  "width": 350,
+  "height": 219,
+  "labels": [
+   [
+    188.0,
+    211,
+    "middle",
+    "neuron removed, sorted"
+   ],
+   [
+    336,
+    211,
+    "end",
+    "388"
+   ],
+   [
+    26,
+    102.7,
+    "end",
+    "23.2"
+   ],
+   [
+    26,
+    189.0,
+    "end",
+    "0"
+   ],
+   [
+    26,
+    22,
+    "start",
+    "spikes/s"
+   ],
+   [
+    52.0,
+    189.0,
+    "start",
+    "aBN1"
+   ]
+  ],
+  "metrics": {
+   "slot": "mobile",
+   "size": "350x219",
+   "dots": 67,
+   "pitch": 6.0,
+   "r_max_used": 3.85,
+   "ink_fraction": 0.0096,
+   "highlight_dots": 1
+  }
+ }
+}

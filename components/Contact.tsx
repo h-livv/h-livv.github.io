@@ -16,6 +16,9 @@ export default function Contact() {
                 : {})}
             >
               <span>{social.name}</span>
+              {social.href.startsWith('mailto:') ? (
+                <span className="contact-addr">{social.href.slice('mailto:'.length)}</span>
+              ) : null}
             </a>
           ))}
         </div>

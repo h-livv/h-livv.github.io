@@ -7,11 +7,15 @@ export type Thread = 'violet' | 'amber' | 'teal' | 'blue';
 
 const entries: Record<string, Thread> = {
   '/blog/dase': 'violet',
+  'schwinger-pair-production': 'violet',
   'lattice-schwinger-qc': 'violet',
   atlas: 'violet',
   'pairing-mask-cryptanalysis': 'amber',
   'laguerre-irreducibility': 'amber',
   optimization: 'amber',
+  'cryptography-schemes': 'amber',
+  'graph-theory': 'amber',
+  theseus: 'teal',
   'hadamard-gpt2-compression': 'teal',
   'grokking-mechinterp': 'teal',
   'emergent-misalignment': 'teal',
@@ -22,6 +26,9 @@ const entries: Record<string, Thread> = {
   geantpy: 'blue',
   deconvolution: 'blue',
   'exoplanet-detection': 'blue',
+  'coffee-flow': 'blue',
+  'sim-sgl': 'blue',
+  nereid: 'blue',
 };
 
 const posts: Record<string, Thread> = {

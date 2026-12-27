@@ -22,7 +22,7 @@ export function pageMetadata({ title, description, path }: PageMetadataInput): M
       url,
       siteName,
       type: 'website',
-      images: [{ url: socialImage, width: 1200, height: 630, alt: 'Harliv Singh — Mathematics, AI & Computational Research' }],
+      images: [{ url: socialImage, width: 1200, height: 630, alt: 'Harliv Singh' }],
     },
     twitter: {
       card: 'summary_large_image',

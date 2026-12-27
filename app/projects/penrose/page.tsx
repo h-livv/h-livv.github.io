@@ -4,7 +4,7 @@ import { figures } from '@/lib/figures';
 
 export default function PenrosePage() {
   const summary = [
-    'Penrose is a numerical exploration of particle and photon motion in curved spacetime, focusing on geodesic integration within Schwarzschild spacetime and related visualisation.'
+    'Penrose is a numerical exploration of particle and photon motion in curved spacetime, focusing on geodesic integration within Schwarzschild and Kerr spacetimes and related visualisation.'
   ];
 
   const explored = [

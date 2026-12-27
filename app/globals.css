@@ -208,10 +208,14 @@ a { color: inherit; text-decoration: none; }
    Sections
    ========================================================================== */
 
-.section { padding-top: 80px; }
-.section--last { padding-bottom: 80px; }
+.section { padding-top: 112px; }
+.section--last { padding-bottom: 112px; }
+@media (max-width: 759px) {
+  .section { padding-top: 88px; }
+  .section--last { padding-bottom: 88px; }
+}
 
-.section-head { align-items: last baseline; padding-bottom: 24px; }
+.section-head { align-items: last baseline; padding-bottom: 32px; }
 .section-head > div { grid-column: 1 / 9; }
 .eyebrow { margin: 0 0 8px; font-size: var(--t15); color: var(--text-3); }
 .section-title {
@@ -299,7 +303,7 @@ a { color: inherit; text-decoration: none; }
   grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
   column-gap: var(--gutter);
   row-gap: 12px;            /* the same as inside a card: the subgrid shares its tracks */
-  margin-bottom: -44px;     /* the last row's spacing below */
+  margin-bottom: -60px;     /* the last row's spacing below */
 }
 .card {
   grid-column: span 6;
@@ -309,11 +313,19 @@ a { color: inherit; text-decoration: none; }
   grid-template-columns: auto minmax(0, 1fr);   /* meta line: date, then status */
   align-content: start;
 }
-.cards--third { margin-bottom: -36px; }
+.cards--third { margin-bottom: -52px; }
+/* Selected work: each figure sits in a faint panel, so neighbouring dot fields read as separate works */
+.cards--half .fig-art {
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--bg), #ffffff 2.5%);
+  overflow: hidden;
+  padding: 8px;   /* keeps edge dots and labels off the frame; the drawing scales to about 97% */
+}
 .cards--third .card { grid-column: span 4; }
 .card .entry-body { display: contents; }
 .card .entry-body > *, .card .fig { grid-column: 1 / -1; margin: 0; }
-.card .fig { grid-row: 1; }
+.card .fig { grid-row: 1; margin-bottom: 12px; }   /* caption clear of the meta line below */
 .card .e-date, .card .e-status { grid-row: 2; align-self: center; }
 .card .e-date { grid-column: 1; }
 .card .e-status { grid-column: 2; }
@@ -321,11 +333,11 @@ a { color: inherit; text-decoration: none; }
 .cards--third .e-title { font-size: var(--t22); }
 .card .e-desc { grid-row: 4; }
 .cards--third .e-desc { font-size: var(--t15); }
-.card .e-links { grid-row: 5; align-self: end; margin-bottom: 44px; }   /* 12 + 44 = 56px between rows */
-.cards--third .e-links { margin-bottom: 36px; }                         /* 12 + 36 = 48px */
+.card .e-links { grid-row: 5; align-self: end; margin-bottom: 60px; }   /* 12 + 60 = 72px between rows */
+.cards--third .e-links { margin-bottom: 52px; }                         /* 12 + 52 = 64px */
 
 /* Compact: archive row. Title 1–4, dates 5–6, summary 7–11, link 12. */
-.entry--compact { padding: 16px 0; align-items: baseline; }
+.entry--compact { padding: 20px 0; align-items: baseline; }
 .entry--compact > * { margin: 0; }
 .entry--compact .e-title { order: 0; grid-column: 1 / 5; position: relative; padding-left: 20px; font-family: var(--serif); font-size: var(--t17); line-height: 1.6; }
 .entry--compact .e-title::before { position: absolute; left: 0; top: calc(0.8em - 4px); }
@@ -336,8 +348,8 @@ a { color: inherit; text-decoration: none; }
 
 @media (max-width: 759px) {
   .entry--featured { row-gap: 24px; }
-  .cards, .cards--third { grid-template-columns: minmax(0, 1fr); margin-bottom: -36px; }
-  .card .e-links, .cards--third .e-links { margin-bottom: 36px; }
+  .cards, .cards--third { grid-template-columns: minmax(0, 1fr); margin-bottom: -48px; }
+  .card .e-links, .cards--third .e-links { margin-bottom: 48px; }
   .card, .cards--third .card { grid-column: 1 / -1; }
   .entry--compact { row-gap: 4px; }
   .entry--compact .e-links { justify-content: flex-start; }
@@ -347,7 +359,7 @@ a { color: inherit; text-decoration: none; }
    Writing and contact
    ========================================================================== */
 
-.post-row { padding: 28px 0; align-items: baseline; }
+.post-row { padding: 32px 0; align-items: baseline; }
 .post-row > div { grid-column: 1 / 9; padding-left: 22px; }
 .post-title { position: relative; }
 .post-title::before { position: absolute; left: -22px; top: calc(0.6em - 4px); }
@@ -362,7 +374,7 @@ a { color: inherit; text-decoration: none; }
 .contact-list a {
   display: flex;
   justify-content: space-between;
-  padding: 16px 0;
+  padding: 20px 0;
   border-top: 1px solid var(--rule);
   transition: color 150ms ease;
 }
@@ -370,6 +382,8 @@ a { color: inherit; text-decoration: none; }
 .contact-list a:hover { color: var(--text); }
 .contact-list .ext::after { color: var(--text-3); }
 .contact-list a:hover.ext::after { color: var(--text); }
+.contact-list .contact-addr { color: var(--text-3); transition: color 150ms ease; }   /* muted like the arrows */
+.contact-list a:hover .contact-addr { color: var(--text); }
 
 .site-footer { border-top: 1px solid var(--rule); }
 .site-footer .wrap {

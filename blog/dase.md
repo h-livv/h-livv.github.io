@@ -568,6 +568,8 @@ approximations used in the calculation. It is not a universal threshold
 for every time-dependent field. The general point is that a weak, fast
 field can reshape the dominant tunnelling path and reduce its action.
 
+I also simulated this from scratch in NumPy: [schwinger-pair-production](https://github.com/h-livv/schwinger-pair-production).
+
 # Connecting this back to the Schwinger model
 
 So far, we have mostly described the fermions in an electromagnetic
