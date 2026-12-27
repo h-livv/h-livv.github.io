@@ -9,7 +9,7 @@ import { pageMetadata } from '@/lib/metadata';
 import { coursework } from '../data/projects';
 
 export const metadata = pageMetadata({
-  title: 'Harliv Singh | Lattice Field Theory & Computational Physics',
+  title: 'Harliv Singh | Mathematics, physics, and computation',
   description: 'Harliv Singh is a mathematics and ECE student at BITS Pilani, Goa, working on strong-field QFT and lattice gauge theory.',
   path: '/',
 });
