@@ -72,7 +72,7 @@ export default function RootLayout({
                   url: "https://harliv.dev/",
                   description,
                   affiliation: { "@type": "CollegeOrUniversity", name: "BITS Pilani, Goa Campus" },
-                  sameAs: ["https://github.com/h-livv", "https://www.linkedin.com/in/h-livv/"],
+                  sameAs: ["https://github.com/h-livv", "https://www.linkedin.com/in/h-livv/", "https://www.youtube.com/@h-livv"],
                   knowsAbout: ["Mathematics", "Computational physics", "Quantum computing", "Lattice gauge theory", "Scientific computing"],
                 },
               ],

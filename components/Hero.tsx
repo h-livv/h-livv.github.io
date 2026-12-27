@@ -9,7 +9,7 @@ export default function Hero() {
         <a href="#work" className="intro-jump link">
           Selected work
         </a>
-        {socials.filter(({ name }) => name !== 'Email').map(({ name, href }) => (
+        {socials.filter(({ name }) => name !== 'Email' && name !== 'YouTube').map(({ name, href }) => (
           <a key={name} href={href} target="_blank" rel="noopener noreferrer" className="link ext">{name}</a>
         ))}
       </div>

@@ -1,4 +1,4 @@
-import { Code, Briefcase, Mail, type LucideIcon } from 'lucide-react';
+import { Code, Briefcase, Video, Mail, type LucideIcon } from 'lucide-react';
 
 export interface SocialLink {
   name: string;
@@ -16,6 +16,11 @@ export const socials: SocialLink[] = [
     name: 'LinkedIn',
     href: 'https://www.linkedin.com/in/h-livv/',
     icon: Briefcase
+  },
+  {
+    name: 'YouTube',
+    href: 'https://www.youtube.com/@h-livv',
+    icon: Video
   },
   {
     name: 'Email',
